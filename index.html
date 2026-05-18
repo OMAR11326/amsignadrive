@@ -1,74 +1,1184 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harrys Pinsa</title>
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM SignaDrive — Location de Voitures à Fès</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-dark: #9A7A32;
+  --gold-light: #E8C97A;
+  --black: #0C0C0C;
+  --black-soft: #161616;
+  --card: #1E1E1E;
+  --white: #F8F6F2;
+  --gray: #8A8A82;
+  --gray-light: #C8C8C0;
+  --fd: 'Cormorant Garamond', serif;
+  --fb: 'DM Sans', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--black);color:var(--white);overflow-x:hidden}
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            background: #ffcd30;
-        }
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;
+  background:rgba(12,12,12,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+}
+.logo{font-family:var(--fd);font-size:1.6rem;font-weight:600;letter-spacing:0.03em;cursor:pointer;color:var(--white)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--gray-light);text-decoration:none;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:#fff;border:none;cursor:pointer;padding:.6rem 1.5rem;font-family:var(--fb);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;transition:all .2s}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
 
-        .container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            width: 33.333vw;
-            height: 100vh;
-        }
+/* ── PAGES ── */
+.page{display:none;animation:fadeIn .35s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-        .bloc {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+/* ── BACK BAR ── */
+.back-bar{
+  background:rgba(201,168,76,0.07);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  padding:.65rem 3rem;
+  display:flex;align-items:center;gap:.6rem;
+  margin-top:3.8rem;
+}
+.back-btn{background:none;border:none;color:var(--gold);font-family:var(--fb);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:opacity .2s}
+.back-btn:hover{opacity:.7}
+.back-sep{color:rgba(255,255,255,0.18);font-size:.65rem}
+.back-current{font-size:0.66rem;letter-spacing:0.1em;color:var(--gray);text-transform:uppercase}
 
-        .bloc img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            display: block;
-        }
+/* ── BUTTONS ── */
+.btn-primary{background:var(--gold);color:#fff;border:none;cursor:pointer;padding:.9rem 2rem;font-family:var(--fb);font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;transition:all .2s}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,168,76,0.35)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.22);cursor:pointer;padding:.9rem 2rem;font-family:var(--fb);font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;transition:all .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-book{width:100%;background:var(--gold);color:#fff;border:none;cursor:pointer;padding:1rem;font-family:var(--fb);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-book:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,76,0.3)}
+.btn-sm{background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;padding:.45rem 1rem;font-family:var(--fb);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;transition:all .2s}
+.btn-sm:hover{background:var(--gold);color:#fff}
 
-        @media (max-width: 768px) {
-            .container {
-                width: 100vw;
-                height: 100vh;
-            }
-        }
-    </style>
+/* ── HERO SLIDER ── */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;height:88vh;max-height:680px;min-height:460px}
+.slider{position:absolute;inset:0;z-index:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center}
+.slide.active{opacity:1}
+.slide-1{background:linear-gradient(135deg,#1a0a08 0%,#2d1510 40%,#0c0c0c 100%)}
+.slide-2{background:linear-gradient(135deg,#0a0f1a 0%,#101d2d 40%,#0c0c0c 100%)}
+.slide-3{background:linear-gradient(135deg,#0a1a0e 0%,#102010 40%,#0c0c0c 100%)}
+.slide-4{background:linear-gradient(135deg,#1a150a 0%,#2a2010 40%,#0c0c0c 100%)}
+.slide-5{background:linear-gradient(135deg,#150a1a 0%,#20102a 40%,#0c0c0c 100%)}
+.slide-6{background:linear-gradient(135deg,#0a1a18 0%,#10282a 40%,#0c0c0c 100%)}
+.slide-7{background:linear-gradient(135deg,#1a1a0a 0%,#282810 40%,#0c0c0c 100%)}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(12,12,12,.85) 0%,rgba(12,12,12,.4) 60%,rgba(12,12,12,.1) 100%)}
+.slide-car-visual{position:absolute;right:8%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:1rem;opacity:.65;filter:drop-shadow(0 20px 60px rgba(0,0,0,.8))}
+.car-emoji-big{font-size:clamp(7rem,16vw,14rem);animation:floatHero 5s ease-in-out infinite}
+@keyframes floatHero{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.slide-car-label{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);text-align:center}
+.hero-content{position:relative;z-index:10;max-width:1100px;margin:0 auto;padding:0 3rem;width:100%;margin-top:3.8rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.hero-badge::before{content:'';width:1.8rem;height:1px;background:var(--gold)}
+.hero-title{font-family:var(--fd);font-size:clamp(2.8rem,5.5vw,5.5rem);font-weight:300;line-height:1.05;color:var(--white);margin-bottom:1rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.78rem;line-height:1.8;color:var(--gray-light);max-width:380px;margin-bottom:1.8rem}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.slider-dots{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.6rem;z-index:20}
+.dot{width:24px;height:3px;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s}
+.dot.active{background:var(--gold);width:36px}
+.slider-arrow{position:absolute;top:50%;z-index:20;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--white);cursor:pointer;padding:.6rem .9rem;font-size:1.1rem;transform:translateY(-50%);transition:all .2s;backdrop-filter:blur(4px)}
+.slider-arrow:hover{background:var(--gold)}
+.arrow-prev{left:1.5rem}
+.arrow-next{right:1.5rem}
+
+/* ── SEARCH BAR — FIXED ── */
+.search-bar{
+  background:var(--black-soft);
+  border-top:1px solid rgba(201,168,76,.2);
+  border-bottom:1px solid rgba(201,168,76,.2);
+  padding:1.4rem 3rem;
+}
+.search-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:flex-end;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.sf{flex:1;min-width:160px}
+.sf label{
+  display:block;
+  font-size:.57rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:.4rem;
+  font-weight:500;
+}
+.sf input,.sf select{
+  width:100%;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(201,168,76,.25);
+  color:var(--white);
+  padding:.75rem 1rem;
+  font-family:var(--fb);
+  font-size:.76rem;
+  outline:none;
+  transition:border .2s;
+  height:42px;
+}
+.sf input:focus,.sf select:focus{border-color:var(--gold)}
+.sf select option{background:var(--black)}
+.sf-btn{flex:0 0 auto}
+.sf-btn .btn-primary{
+  height:42px;
+  padding:0 1.8rem;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+}
+
+/* ── SECTION UTIL ── */
+.tag{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.tag::before{content:'';width:1.4rem;height:1px;background:var(--gold)}
+.sec-title{font-family:var(--fd);font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:300;line-height:1.15;margin-bottom:1rem}
+.sec-title em{color:var(--gold);font-style:italic}
+
+/* ── ABOUT ── */
+.about-wrap{padding:2.5rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;border-bottom:1px solid rgba(255,255,255,.05)}
+.about-body{font-size:.76rem;line-height:1.85;color:var(--gray);margin-bottom:1.5rem}
+.feats{display:flex;flex-direction:column;gap:.8rem}
+.feat{display:flex;align-items:flex-start;gap:.9rem;padding:1rem;border:1px solid rgba(201,168,76,.1);background:rgba(201,168,76,.02);transition:border-color .2s}
+.feat:hover{border-color:rgba(201,168,76,.28)}
+.feat-badge{min-width:2.2rem;height:2.2rem;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.22);display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:var(--gold);letter-spacing:.05em}
+.feat-title{font-size:.76rem;font-weight:600;margin-bottom:.2rem}
+.feat-body{font-size:.68rem;color:var(--gray);line-height:1.6}
+
+/* ── FLEET ── */
+.fleet-wrap{padding:2rem 3rem;max-width:1100px;margin:0 auto}
+.fleet-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem}
+.cars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+/* ── CAR CARD ── */
+.car-card{background:var(--card);border:1px solid rgba(255,255,255,.06);overflow:hidden;transition:all .28s;cursor:pointer;position:relative}
+.car-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.car-card.hidden{display:none}
+.car-card-img{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#111,#191919);font-size:3.8rem;position:relative;overflow:hidden}
+.car-card-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(transparent,var(--card))}
+.badge{position:absolute;top:.7rem;left:.7rem;background:var(--gold);color:#fff;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.2rem .5rem}
+.car-body{padding:1rem 1.2rem}
+.car-brand{font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.22rem}
+.car-name{font-family:var(--fd);font-size:1.28rem;font-weight:400;margin-bottom:.55rem}
+.car-specs{display:flex;gap:.7rem;margin-bottom:.85rem;font-size:.6rem;color:var(--gray)}
+.car-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06);padding-top:.75rem}
+.car-price{font-family:var(--fd);font-size:1.35rem;color:var(--gold)}
+.car-price span{font-family:var(--fb);font-size:.6rem;color:var(--gray);vertical-align:middle}
+
+/* ── PAGE: FLOTTE ── */
+.page-header{padding:1.5rem 3rem 2rem;border-bottom:1px solid rgba(201,168,76,.1)}
+.page-header-inner{max-width:1100px;margin:0 auto}
+.page-title{font-family:var(--fd);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;margin-bottom:.3rem}
+.page-sub{font-size:.74rem;color:var(--gray)}
+
+.listing-layout{max-width:1100px;margin:0 auto;padding:2rem 3rem;display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start}
+.filters-panel{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:1.5rem;position:sticky;top:4.5rem}
+.filter-title{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid rgba(201,168,76,.15)}
+.filter-group{margin-bottom:1.3rem}
+.filter-group-label{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:.6rem;display:block}
+.filter-options{display:flex;flex-direction:column;gap:.4rem}
+.filter-opt{display:flex;align-items:center;gap:.5rem;font-size:.71rem;cursor:pointer;color:var(--gray-light);transition:color .2s}
+.filter-opt:hover{color:var(--gold)}
+.filter-opt input{accent-color:var(--gold);cursor:pointer}
+.price-range{width:100%;accent-color:var(--gold);margin:.4rem 0;cursor:pointer}
+.price-labels{display:flex;justify-content:space-between;font-size:.6rem;color:var(--gray)}
+.price-value{text-align:center;font-size:.7rem;color:var(--gold);font-weight:600;margin-top:.2rem}
+.btn-filter{width:100%;background:var(--gold);color:#fff;border:none;cursor:pointer;padding:.65rem;font-family:var(--fb);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:.7rem;transition:background .2s}
+.btn-filter:hover{background:var(--gold-light)}
+.btn-reset{width:100%;background:transparent;color:var(--gray);border:1px solid rgba(255,255,255,.1);cursor:pointer;padding:.55rem;font-family:var(--fb);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.4rem;transition:all .2s}
+.btn-reset:hover{border-color:var(--gold);color:var(--gold)}
+.listing-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.results-count{font-size:.72rem;color:var(--gray)}
+.results-count strong{color:var(--white)}
+.sort-by{background:var(--card);border:1px solid rgba(255,255,255,.1);color:var(--white);padding:.45rem .9rem;font-family:var(--fb);font-size:.68rem;outline:none;cursor:pointer}
+.listing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.no-results{grid-column:1/-1;text-align:center;padding:3rem;color:var(--gray);font-size:.8rem}
+
+/* ── PAGE: DÉTAIL ── */
+.detail-layout{max-width:1100px;margin:0 auto;padding:1.8rem 3rem 3.5rem;display:grid;grid-template-columns:1fr 360px;gap:2.5rem;align-items:start}
+.detail-main-img{aspect-ratio:16/9;background:linear-gradient(135deg,#111,#1c1c1c);display:flex;align-items:center;justify-content:center;font-size:8rem;margin-bottom:.7rem;border:1px solid rgba(201,168,76,.15)}
+.detail-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.8rem}
+.detail-thumb{aspect-ratio:16/9;background:#111;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:border-color .2s}
+.detail-thumb:hover,.detail-thumb.active{border-color:var(--gold)}
+.detail-brand{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.28rem}
+.detail-name{font-family:var(--fd);font-size:2.4rem;font-weight:300;margin-bottom:.35rem}
+.detail-sub{font-size:.7rem;color:var(--gray);margin-bottom:1.3rem}
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);margin-bottom:1.5rem}
+.spec-item{background:var(--card);padding:1rem;display:flex;flex-direction:column;gap:.3rem;transition:background .2s}
+.spec-item:hover{background:rgba(201,168,76,.05)}
+.spec-val{font-size:.8rem;font-weight:500}
+.spec-key{font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.detail-desc{font-size:.74rem;line-height:1.85;color:var(--gray);margin-bottom:1.4rem}
+.inclus-box{padding:1.2rem;border:1px solid rgba(201,168,76,.14);background:rgba(201,168,76,.025)}
+.inclus-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.7rem}
+.inclus-item{font-size:.7rem;color:var(--gray);display:flex;gap:.4rem}
+.inclus-item span{color:var(--gold)}
+
+.booking-sidebar{background:var(--card);border:1px solid rgba(201,168,76,.2);padding:1.6rem;position:sticky;top:4.5rem}
+.sidebar-price{font-family:var(--fd);font-size:2.4rem;color:var(--gold);margin-bottom:.12rem}
+.sidebar-price-label{font-size:.6rem;color:var(--gray);margin-bottom:1.3rem}
+.divider{height:1px;background:rgba(255,255,255,.07);margin:1rem 0}
+.form-field{margin-bottom:.8rem}
+.form-field label{display:block;font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.form-field input,.form-field select,.form-field textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--white);padding:.65rem .8rem;font-family:var(--fb);font-size:.75rem;outline:none;transition:border .2s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold)}
+.form-field textarea{resize:vertical;min-height:70px}
+.form-field select option{background:#1e1e1e}
+.total-row{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;padding:.35rem 0}
+.total-row.grand{font-weight:600;font-size:.8rem;color:var(--gold);border-top:1px solid rgba(201,168,76,.18);margin-top:.35rem;padding-top:.75rem}
+
+/* ── PAGE: RÉSERVATION ── */
+.booking-page{max-width:820px;margin:0 auto;padding:1.8rem 3rem 3.5rem}
+.booking-steps{display:flex;align-items:center;margin-bottom:2rem}
+.step{display:flex;align-items:center;gap:.55rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase}
+.step-num{width:1.9rem;height:1.9rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;border:1px solid rgba(255,255,255,.14);color:var(--gray);transition:all .25s}
+.step.active .step-num{background:var(--gold);border-color:var(--gold);color:#fff}
+.step.done .step-num{background:rgba(201,168,76,.18);border-color:var(--gold);color:var(--gold)}
+.step-label{color:var(--gray)}
+.step.active .step-label{color:var(--white)}
+.step-connector{flex:1;height:1px;background:rgba(255,255,255,.1);margin:0 .7rem}
+.step-connector.done{background:var(--gold-dark)}
+
+.booking-form-section{background:var(--card);border:1px solid rgba(255,255,255,.07);padding:1.8rem;margin-bottom:1.2rem}
+.form-title{font-family:var(--fd);font-size:1.2rem;font-weight:400;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-title{font-family:var(--fd);font-size:1.1rem;font-weight:400}
+.cal-nav{display:flex;gap:.35rem}
+.cal-btn{width:1.8rem;height:1.8rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--white);cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cal-btn:hover{border-color:var(--gold);color:var(--gold)}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:.35rem}
+.cal-day-name{text-align:center;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);padding:.3rem}
+.cal-dates{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-date{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.74rem;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.cal-date:hover{border-color:rgba(201,168,76,.4);color:var(--gold)}
+.cal-date.today{color:var(--gold);font-weight:600}
+.cal-date.selected{background:var(--gold);color:#fff;font-weight:600;border-color:var(--gold)}
+.cal-date.in-range{background:rgba(201,168,76,.13)}
+.cal-date.disabled{color:rgba(255,255,255,.15);cursor:default}
+.cal-date.empty{cursor:default}
+
+.time-slots{margin-top:1.5rem}
+.time-slots-title{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.slots-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem}
+.slot{text-align:center;padding:.42rem;font-size:.68rem;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s;color:var(--gray)}
+.slot:hover{border-color:var(--gold);color:var(--gold)}
+.slot.selected{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+.slot.unavailable{opacity:.25;cursor:default;text-decoration:line-through}
+
+.booking-summary{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);padding:1.4rem;margin-bottom:1.2rem}
+.summary-title{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.summary-row{display:flex;justify-content:space-between;font-size:.73rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.summary-row:last-child{border:none;font-weight:600;font-size:.8rem;color:var(--gold)}
+
+/* ── PAGE: CONTACT ── */
+.contact-layout{max-width:1050px;margin:0 auto;padding:1.8rem 3rem 3.5rem;display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:start}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.contact-ico-box{min-width:2rem;height:2rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:.56rem;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.contact-item-label{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.22rem}
+.contact-item-val{font-size:.8rem;line-height:1.6}
+.map-placeholder{background:var(--card);border:1px solid rgba(201,168,76,.14);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;margin-top:1.3rem}
+.map-label{font-size:.66rem;color:var(--gray);letter-spacing:.1em}
+.map-hint{font-size:.58rem;color:rgba(255,255,255,.2)}
+.btn-whatsapp{display:inline-flex;align-items:center;gap:.55rem;background:#25D366;color:#fff;border:none;cursor:pointer;padding:.8rem 1.5rem;font-family:var(--fb);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:all .22s;margin-top:.9rem}
+.btn-whatsapp:hover{background:#128C7E;transform:translateY(-1px)}
+.contact-form-panel{background:var(--card);border:1px solid rgba(201,168,76,.14);padding:2rem;position:sticky;top:4.5rem}
+
+/* ── FOOTER ── */
+footer{background:var(--black-soft);border-top:1px solid rgba(201,168,76,.12);padding:3rem 3rem 1.6rem;margin-top:0}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2rem}
+.footer-logo{font-family:var(--fd);font-size:1.4rem;font-weight:600;margin-bottom:.7rem}
+.footer-logo span{color:var(--gold)}
+.footer-tagline{font-size:.7rem;color:var(--gray);line-height:1.8;max-width:230px}
+.footer-col-title{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{color:var(--gray);text-decoration:none;font-size:.7rem;transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.06);font-size:.62rem;color:var(--gray)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);backdrop-filter:blur(4px);align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid rgba(201,168,76,.25);padding:2.5rem;max-width:500px;width:90%;text-align:center;animation:fadeIn .3s ease}
+.modal-title{font-family:var(--fd);font-size:1.8rem;margin-bottom:.6rem}
+.modal-ref{font-family:var(--fd);font-size:1.35rem;color:var(--gold);margin-bottom:1rem}
+.modal-body{font-size:.73rem;color:var(--gray);line-height:1.85;margin-bottom:1.2rem}
+.modal-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn-wa-modal{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;border:none;cursor:pointer;padding:.75rem 1.4rem;font-family:var(--fb);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:background .2s}
+.btn-wa-modal:hover{background:#128C7E}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:880px){
+  nav{padding:1rem 1.2rem}
+  .nav-links{display:none}
+  .back-bar{padding:.6rem 1.2rem}
+  .hero-content{padding:0 1.2rem;padding-top:3rem}
+  .hero-title{font-size:2.2rem}
+  .search-bar{padding:1rem 1.2rem}
+  .search-inner{flex-direction:column}
+  .sf{min-width:100%}
+  .sf-btn{width:100%}
+  .sf-btn .btn-primary{width:100%;justify-content:center}
+  .about-wrap{grid-template-columns:1fr;padding:2.5rem 1.2rem;gap:2rem}
+  .fleet-wrap{padding:2rem 1.2rem}
+  .cars-grid{grid-template-columns:1fr 1fr}
+  .listing-layout{grid-template-columns:1fr;padding:1.5rem 1.2rem}
+  .listing-grid{grid-template-columns:1fr}
+  .detail-layout,.contact-layout{grid-template-columns:1fr;padding:1.5rem 1.2rem}
+  .specs-grid{grid-template-columns:repeat(2,1fr)}
+  .booking-page{padding:1.5rem 1.2rem 2.5rem}
+  .slots-grid{grid-template-columns:repeat(4,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;padding:0}
+  footer{padding:2rem 1.2rem 1.2rem}
+  .slider-arrow{display:none}
+}
+@media(max-width:560px){
+  .cars-grid{grid-template-columns:1fr}
+  .search-inner{flex-direction:column}
+}
+</style>
 </head>
 <body>
 
-<div class="container">
+<!-- ══ CONFIG — Modifiez vos coordonnées ici ══ -->
+<script>
+  const CONFIG = {
+    // ⬇️ Mettez votre numéro WhatsApp (avec indicatif, sans +)
+    whatsappNumber: '212600000000',
+    // ⬇️ Mettez votre email
+    email: 'contact@amsignadrive.ma',
+    // ⬇️ Nom de l'agence
+    agencyName: 'AM SignaDrive'
+  };
+</script>
 
-    <div class="bloc">
-        <img src="https://i.imgur.com/tBwAYBL.png" alt="Visuel haut gauche">
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">AM <span>SignaDrive</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Accueil</a></li>
+    <li><a onclick="showPage('fleet')">Nos Voitures</a></li>
+    <li><a onclick="showPage('booking')">Réservation</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('booking')">Réserver</button>
+</nav>
+
+<!-- ═══════════ PAGE: ACCUEIL ═══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO SLIDER -->
+  <section class="hero">
+    <div class="slider">
+      <div class="slide slide-1 active">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big">🚗</div>
+          <div class="slide-car-label">Dacia Logan · Confort</div>
+        </div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big" style="animation-delay:.8s">🚗</div>
+          <div class="slide-car-label">Dacia Logan · Économique</div>
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big" style="animation-delay:.4s">🚙</div>
+          <div class="slide-car-label">Dacia Sandero · Citadine</div>
+        </div>
+      </div>
+      <div class="slide slide-4">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big" style="animation-delay:1s">🚙</div>
+          <div class="slide-car-label">Dacia Sandero · Stepway</div>
+        </div>
+      </div>
+      <div class="slide slide-5">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big" style="animation-delay:.2s">🚘</div>
+          <div class="slide-car-label">Renault Clio 4 · Sportive</div>
+        </div>
+      </div>
+      <div class="slide slide-6">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big" style="animation-delay:.6s">🏎️</div>
+          <div class="slide-car-label">Peugeot 208 · Élégance</div>
+        </div>
+      </div>
+      <div class="slide slide-7">
+        <div class="slide-overlay"></div>
+        <div class="slide-car-visual">
+          <div class="car-emoji-big" style="animation-delay:.3s">🚐</div>
+          <div class="slide-car-label">Dacia Dokker · Familiale</div>
+        </div>
+      </div>
     </div>
 
-    <div class="bloc">
-        <img src="https://i.imgur.com/9JdR6gi.png" alt="Visuel haut droit">
+    <button class="slider-arrow arrow-prev" onclick="prevSlide()">‹</button>
+    <button class="slider-arrow arrow-next" onclick="nextSlide()">›</button>
+
+    <div class="hero-content">
+      <div class="hero-badge">Location de voitures · Fès, Maroc</div>
+      <h1 class="hero-title">
+        La mobilité,<br><em>simple</em> et<br>accessible
+      </h1>
+      <p class="hero-sub">7 véhicules disponibles à Fès. Des tarifs honnêtes, un service rapide, une prise en charge sans complications.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('fleet')">Voir les Voitures</button>
+        <button class="btn-ghost" onclick="showPage('booking')">Réserver</button>
+      </div>
     </div>
 
-    <div class="bloc">
-        <img src="https://i.imgur.com/nW6wzT4.png" alt="Visuel bas gauche">
-    </div>
+    <div class="slider-dots" id="dots"></div>
+  </section>
 
-    <div class="bloc">
-        <img src="https://i.imgur.com/9q4UU1N.png" alt="Visuel bas droit">
+  <!-- BARRE DE RECHERCHE RAPIDE — FIXED -->
+  <div class="search-bar">
+    <div class="search-inner">
+      <div class="sf">
+        <label>Date de prise en charge</label>
+        <input type="date" id="search-start"/>
+      </div>
+      <div class="sf">
+        <label>Date de retour</label>
+        <input type="date" id="search-end"/>
+      </div>
+      <div class="sf">
+        <label>Véhicule</label>
+        <select id="search-car">
+          <option value="">Tous les véhicules</option>
+          <option>Dacia Logan</option>
+          <option>Dacia Sandero</option>
+          <option>Renault Clio 4</option>
+          <option>Peugeot 208</option>
+          <option>Dacia Dokker</option>
+        </select>
+      </div>
+      <div class="sf-btn">
+        <button class="btn-primary" onclick="showPage('fleet')">Rechercher</button>
+      </div>
     </div>
+  </div>
 
+  <!-- À PROPOS -->
+  <div style="background:var(--black)">
+    <div class="about-wrap">
+      <div>
+        <div class="tag">Pourquoi nous choisir</div>
+        <h2 class="sec-title">Simple, <em>rapide</em> et fiable</h2>
+        <p class="about-body">AM SignaDrive vous propose une location de voitures sans prise de tête à Fès. Pas de paperasse inutile, pas d'attente — votre voiture prête quand vous l'êtes. Idéal pour les déplacements professionnels, les visites touristiques ou les trajets quotidiens.</p>
+        <button class="btn-primary" onclick="showPage('fleet')" style="margin-top:.5rem">Voir les voitures</button>
+      </div>
+      <div class="feats">
+        <div class="feat">
+          <div class="feat-badge">ASS</div>
+          <div><div class="feat-title">Assurance incluse</div><div class="feat-body">Chaque véhicule est couvert — conduisez l'esprit tranquille.</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-badge">24H</div>
+          <div><div class="feat-title">Disponible 7j/7</div><div class="feat-body">Contactez-nous par téléphone ou WhatsApp à tout moment.</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-badge">LIV</div>
+          <div><div class="feat-title">Livraison à Fès</div><div class="feat-body">Livraison possible à l'aéroport Fès-Saïss ou dans votre hôtel.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOS VOITURES -->
+  <div class="fleet-wrap">
+    <div class="fleet-head">
+      <div>
+        <div class="tag">Notre Flotte</div>
+        <h2 class="sec-title">Nos <em>7 Véhicules</em></h2>
+      </div>
+      <button class="btn-ghost" onclick="showPage('fleet')">Voir tout</button>
+    </div>
+    <div class="cars-grid" id="home-cars"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">AM <span>SignaDrive</span></div>
+        <p class="footer-tagline">Location de voitures accessible et fiable à Fès, Maroc.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Véhicules</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('fleet')">Dacia Logan</a></li>
+          <li><a onclick="showPage('fleet')">Dacia Sandero</a></li>
+          <li><a onclick="showPage('fleet')">Renault Clio 4</a></li>
+          <li><a onclick="showPage('fleet')">Peugeot 208</a></li>
+          <li><a onclick="showPage('fleet')">Dacia Dokker</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a>Transfert Aéroport</a></li>
+          <li><a>Livraison Hôtel</a></li>
+          <li><a>Location Longue Durée</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a>+212 6XX XXX XXX</a></li>
+          <li><a>WhatsApp</a></li>
+          <li><a>contact@amsignadrive.ma</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AM SignaDrive — Tous droits réservés</span>
+      <span style="color:var(--gold)">Fès, Maroc</span>
+    </div>
+  </footer>
 </div>
 
+<!-- ═══════════ PAGE: NOS VOITURES ═══════════ -->
+<div id="page-fleet" class="page">
+  <div class="back-bar">
+    <button class="back-btn" onclick="showPage('home')">← Accueil</button>
+    <span class="back-sep">/</span>
+    <span class="back-current">Nos Voitures</span>
+  </div>
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="tag">Notre Flotte</div>
+      <h1 class="page-title">Nos <em style="color:var(--gold);font-style:italic">Voitures</em></h1>
+      <p class="page-sub">7 véhicules disponibles à Fès — tous entretenus et assurés</p>
+    </div>
+  </div>
+  <div class="listing-layout">
+    <aside class="filters-panel">
+      <div class="filter-title">Filtrer</div>
+      <div class="filter-group">
+        <span class="filter-group-label">Marque</span>
+        <div class="filter-options" id="brand-filters">
+          <label class="filter-opt"><input type="checkbox" value="all" id="brand-all" checked onchange="onBrandAll(this)"> Toutes</label>
+          <label class="filter-opt"><input type="checkbox" value="Dacia" class="brand-cb" onchange="onBrandCb()"> Dacia</label>
+          <label class="filter-opt"><input type="checkbox" value="Renault" class="brand-cb" onchange="onBrandCb()"> Renault</label>
+          <label class="filter-opt"><input type="checkbox" value="Peugeot" class="brand-cb" onchange="onBrandCb()"> Peugeot</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Transmission</span>
+        <div class="filter-options">
+          <label class="filter-opt"><input type="radio" name="trans" value="all" checked onchange="applyFilters()"> Toutes</label>
+          <label class="filter-opt"><input type="radio" name="trans" value="Automatique" onchange="applyFilters()"> Automatique</label>
+          <label class="filter-opt"><input type="radio" name="trans" value="Manuelle" onchange="applyFilters()"> Manuelle</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Budget max / Jour (MAD)</span>
+        <input type="range" class="price-range" id="price-filter" min="200" max="600" value="600" oninput="onPriceFilter(this)">
+        <div class="price-labels"><span>200</span><span>600+</span></div>
+        <div class="price-value" id="price-display">≤ 600 MAD</div>
+      </div>
+      <button class="btn-filter" onclick="applyFilters()">Appliquer les filtres</button>
+      <button class="btn-reset" onclick="resetFilters()">Réinitialiser</button>
+    </aside>
+    <div>
+      <div class="listing-header">
+        <div class="results-count"><strong id="results-count">7</strong> <span id="results-label">véhicules disponibles</span></div>
+        <select class="sort-by" id="sort-select" onchange="applyFilters()">
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="name">Nom A–Z</option>
+        </select>
+      </div>
+      <div class="listing-grid" id="fleet-cars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: DÉTAIL ═══════════ -->
+<div id="page-detail" class="page">
+  <div class="back-bar">
+    <button class="back-btn" onclick="showPage('home')">← Accueil</button>
+    <span class="back-sep">/</span>
+    <button class="back-btn" onclick="showPage('fleet')" style="color:var(--gray-light)">Voitures</button>
+    <span class="back-sep">/</span>
+    <span class="back-current" id="detail-breadcrumb">Détail</span>
+  </div>
+  <div class="detail-layout">
+    <div>
+      <div class="detail-main-img" id="detail-img">🚗</div>
+      <div class="detail-thumbs">
+        <div class="detail-thumb active" id="t0">🚗</div>
+        <div class="detail-thumb" id="t1">🚙</div>
+        <div class="detail-thumb" id="t2">🚘</div>
+        <div class="detail-thumb" id="t3">🏎️</div>
+      </div>
+      <div class="detail-brand" id="detail-brand">Dacia · Berline</div>
+      <h1 class="detail-name" id="detail-name">Logan</h1>
+      <div class="detail-sub" id="detail-sub">Fiable · Économique · Spacieuse</div>
+      <div class="specs-grid" id="detail-specs"></div>
+      <p class="detail-desc" id="detail-desc"></p>
+      <div class="inclus-box">
+        <div class="tag">Inclus</div>
+        <div class="inclus-grid">
+          <div class="inclus-item"><span>+</span> Assurance tous risques</div>
+          <div class="inclus-item"><span>+</span> Kilométrage illimité</div>
+          <div class="inclus-item"><span>+</span> Assistance 24h</div>
+          <div class="inclus-item"><span>+</span> Livraison possible</div>
+        </div>
+      </div>
+    </div>
+    <div class="booking-sidebar">
+      <div class="sidebar-price" id="detail-price">350 MAD</div>
+      <div class="sidebar-price-label">par jour · TVA incluse</div>
+      <div class="form-field"><label>Date de prise en charge</label><input type="date" id="detail-start"/></div>
+      <div class="form-field"><label>Date de retour</label><input type="date" id="detail-end"/></div>
+      <div class="form-field">
+        <label>Lieu de prise en charge</label>
+        <select>
+          <option>Aéroport Fès-Saïss</option>
+          <option>Centre-Ville de Fès</option>
+          <option>Mon Hôtel (préciser)</option>
+        </select>
+      </div>
+      <div class="divider"></div>
+      <div class="total-row"><span style="color:var(--gray)">3 jours × <span id="price-per-day">350</span> MAD</span><span id="total-calc">1 050 MAD</span></div>
+      <div class="total-row"><span style="color:var(--gray)">Assurance</span><span>Incluse</span></div>
+      <div class="total-row grand"><span>Total estimé</span><span id="grand-total">1 050 MAD</span></div>
+      <button class="btn-book" onclick="showPage('booking')">Réserver ce Véhicule →</button>
+      <div style="text-align:center;font-size:.58rem;color:var(--gray);margin-top:.6rem">Aucun paiement maintenant · Confirmation par téléphone</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: RÉSERVATION ═══════════ -->
+<div id="page-booking" class="page">
+  <div class="back-bar">
+    <button class="back-btn" onclick="showPage('home')">← Accueil</button>
+    <span class="back-sep">/</span>
+    <span class="back-current">Réservation</span>
+  </div>
+  <div class="booking-page">
+    <div class="tag">Réservation</div>
+    <h1 class="page-title" style="margin-bottom:1.8rem">Réserver votre <em style="color:var(--gold);font-style:italic">Voiture</em></h1>
+    <div class="booking-steps">
+      <div class="step active"><div class="step-num">1</div><span class="step-label">Dates</span></div>
+      <div class="step-connector done"></div>
+      <div class="step done"><div class="step-num">2</div><span class="step-label">Informations</span></div>
+      <div class="step-connector"></div>
+      <div class="step"><div class="step-num">3</div><span class="step-label">Confirmation</span></div>
+    </div>
+
+    <div class="booking-form-section">
+      <div class="form-title">Sélectionnez vos Dates</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem">
+        <div class="form-field"><label>Date de prise en charge</label><input type="date" id="book-start"></div>
+        <div class="form-field"><label>Date de retour</label><input type="date" id="book-end"></div>
+      </div>
+      <div class="form-field" style="margin-top:.5rem">
+        <label>Véhicule souhaité</label>
+        <select id="book-car">
+          <option value="">— Sélectionner —</option>
+          <option>Dacia Logan (350 MAD/j)</option>
+          <option>Dacia Logan #2 (350 MAD/j)</option>
+          <option>Dacia Sandero (300 MAD/j)</option>
+          <option>Dacia Sandero #2 (300 MAD/j)</option>
+          <option>Renault Clio 4 (380 MAD/j)</option>
+          <option>Peugeot 208 (400 MAD/j)</option>
+          <option>Dacia Dokker (420 MAD/j)</option>
+        </select>
+      </div>
+      <div class="time-slots">
+        <div class="time-slots-title">Heure de prise en charge</div>
+        <div class="slots-grid">
+          <div class="slot unavailable">08:00</div>
+          <div class="slot">09:00</div><div class="slot selected">10:00</div>
+          <div class="slot">11:00</div><div class="slot">12:00</div>
+          <div class="slot">13:00</div><div class="slot">14:00</div>
+          <div class="slot">15:00</div><div class="slot">16:00</div>
+          <div class="slot">17:00</div>
+          <div class="slot unavailable">18:00</div><div class="slot unavailable">19:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form-section">
+      <div class="form-title">Vos Informations</div>
+      <div class="form-grid">
+        <div class="form-field"><label>Prénom</label><input type="text" id="book-prenom" placeholder="Votre prénom"></div>
+        <div class="form-field"><label>Nom</label><input type="text" id="book-nom" placeholder="Votre nom"></div>
+        <div class="form-field"><label>Téléphone / WhatsApp</label><input type="tel" id="book-tel" placeholder="+212 6XX XXX XXX"></div>
+        <div class="form-field"><label>E-mail</label><input type="email" id="book-email" placeholder="email@exemple.com"></div>
+        <div class="form-field">
+          <label>Lieu de prise en charge</label>
+          <select id="book-lieu"><option>Aéroport Fès-Saïss</option><option>Centre-Ville</option><option>Mon Hôtel</option></select>
+        </div>
+        <div class="form-field"><label>N° CIN / Passeport</label><input type="text" id="book-cin" placeholder="BJ123456"></div>
+      </div>
+      <div class="form-field" style="margin-top:.5rem">
+        <label>Demandes particulières</label>
+        <textarea id="book-notes" placeholder="Siège enfant, instructions de livraison..."></textarea>
+      </div>
+    </div>
+
+    <div class="booking-summary" id="booking-summary-box">
+      <div class="summary-title">Récapitulatif</div>
+      <div class="summary-row"><span>Véhicule</span><span id="sum-car">—</span></div>
+      <div class="summary-row"><span>Prise en charge</span><span id="sum-start">—</span></div>
+      <div class="summary-row"><span>Retour</span><span id="sum-end">—</span></div>
+      <div class="summary-row"><span>Lieu</span><span id="sum-lieu">Aéroport Fès-Saïss</span></div>
+      <div class="summary-row"><span style="color:var(--gold)">Total estimé</span><span id="sum-total" style="color:var(--gold)">—</span></div>
+    </div>
+
+    <button class="btn-book" onclick="confirmBooking()">✓ Confirmer la Réservation</button>
+    <div style="text-align:center;font-size:.66rem;color:var(--gray);margin-top:.8rem;line-height:1.8">
+      Aucun paiement requis maintenant. Notre équipe vous rappelle sous 2h.<br>
+      Questions ? WhatsApp : <span style="color:var(--gold)">+212 6XX XXX XXX</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: CONTACT ═══════════ -->
+<div id="page-contact" class="page">
+  <div class="back-bar">
+    <button class="back-btn" onclick="showPage('home')">← Accueil</button>
+    <span class="back-sep">/</span>
+    <span class="back-current">Contact</span>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <div class="tag">Nous Contacter</div>
+      <h1 class="page-title" style="margin-bottom:.4rem">Contactez-<em style="color:var(--gold);font-style:italic">nous</em></h1>
+      <p style="font-size:.74rem;color:var(--gray);margin-bottom:1.8rem">Disponibles 7j/7 pour vos questions et réservations.</p>
+      <div class="contact-item">
+        <div class="contact-ico-box">ADR</div>
+        <div><div class="contact-item-label">Adresse</div><div class="contact-item-val">Fès, Maroc</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico-box">TEL</div>
+        <div><div class="contact-item-label">Téléphone</div><div class="contact-item-val">+212 6XX XXX XXX<br><span style="color:var(--gray);font-size:.68rem">Lun – Dim, 08h – 20h</span></div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico-box">MAI</div>
+        <div><div class="contact-item-label">E-mail</div><div class="contact-item-val">contact@amsignadrive.ma</div></div>
+      </div>
+      <button class="btn-whatsapp" onclick="window.open('https://wa.me/'+CONFIG.whatsappNumber+'?text=Bonjour+AM+SignaDrive,+je+souhaite+avoir+des+informations.','_blank')">💬 Discuter sur WhatsApp</button>
+      <div class="map-placeholder">
+        <div style="font-size:.7rem;letter-spacing:.1em;color:var(--gold);font-weight:600">📍 CARTE INTERACTIVE</div>
+        <div class="map-label">Google Maps — Fès, Maroc</div>
+        <div class="map-hint">La carte sera intégrée ici</div>
+      </div>
+    </div>
+    <div class="contact-form-panel">
+      <div class="form-title">Envoyer un Message</div>
+      <div class="form-field"><label>Nom complet</label><input type="text" placeholder="Votre nom"></div>
+      <div class="form-field"><label>Téléphone</label><input type="tel" placeholder="+212 6XX XXX XXX"></div>
+      <div class="form-field"><label>E-mail</label><input type="email" placeholder="votre@email.com"></div>
+      <div class="form-field">
+        <label>Sujet</label>
+        <select>
+          <option>Demande de réservation</option>
+          <option>Tarifs</option>
+          <option>Livraison aéroport</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Message</label><textarea placeholder="Comment pouvons-nous vous aider ?"></textarea></div>
+      <button class="btn-book" onclick="alert('Message envoyé ! Nous vous répondrons rapidement.')">Envoyer le message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL CONFIRMATION ══ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2 class="modal-title">Réservation <em style="color:var(--gold)">Confirmée</em> ✓</h2>
+    <div class="modal-ref" id="modal-ref">RÉF : AMS-2025-0001</div>
+    <p class="modal-body" id="modal-body">Merci ! Notre équipe vous contactera sous 2h pour confirmer les détails.</p>
+    <div class="modal-actions">
+      <button class="btn-wa-modal" id="modal-wa-btn">💬 Ouvrir WhatsApp</button>
+      <button class="btn-primary" id="modal-email-btn">📧 Envoyer par email</button>
+    </div>
+    <div style="margin-top:1rem">
+      <button class="btn-ghost" style="width:100%;padding:.65rem" onclick="closeModal()">Retour à l'accueil</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA — 7 VOITURES
+// ══════════════════════════════════════════════
+const cars = [
+  {
+    id:0, brand:'Dacia', name:'Logan', tag:'Berline', emoji:'🚗', badge:'Disponible',
+    fuel:'Essence', seats:5, trans:'Manuelle', trunk:'Grand', price:350,
+    desc:'La Dacia Logan est le choix idéal pour les déplacements à Fès et ses environs. Spacieuse, fiable et économique en carburant, elle convient aussi bien aux familles qu\'aux voyageurs d\'affaires.'
+  },
+  {
+    id:1, brand:'Dacia', name:'Logan #2', tag:'Berline', emoji:'🚗', badge:'Disponible',
+    fuel:'Essence', seats:5, trans:'Manuelle', trunk:'Grand', price:350,
+    desc:'Notre second Logan — idéal si vous avez besoin de deux véhicules simultanément. Même fiabilité, même confort, même tarif imbattable.'
+  },
+  {
+    id:2, brand:'Dacia', name:'Sandero', tag:'Citadine', emoji:'🚙', badge:'Disponible',
+    fuel:'Essence', seats:5, trans:'Manuelle', trunk:'Moyen', price:300,
+    desc:'La Dacia Sandero est parfaite pour naviguer dans les rues de Fès. Maniable, compacte et très économique en carburant — idéale pour la médina.'
+  },
+  {
+    id:3, brand:'Dacia', name:'Sandero #2', tag:'Citadine', emoji:'🚙', badge:'Disponible',
+    fuel:'Essence', seats:5, trans:'Manuelle', trunk:'Moyen', price:300,
+    desc:'Second Sandero disponible. Compact, pratique, idéal pour la ville. Option parfaite pour un budget maîtrisé et des déplacements quotidiens à Fès.'
+  },
+  {
+    id:4, brand:'Renault', name:'Clio 4', tag:'Citadine Sport', emoji:'🚘', badge:'Populaire',
+    fuel:'Essence', seats:5, trans:'Manuelle', trunk:'Moyen', price:380,
+    desc:'La Renault Clio 4 allie style et dynamisme. Un choix élégant pour vos déplacements à Fès — conduite plaisante, finitions soignées et tenue de route excellente.'
+  },
+  {
+    id:5, brand:'Peugeot', name:'208', tag:'Citadine Premium', emoji:'🏎️', badge:'Top Choix',
+    fuel:'Essence', seats:5, trans:'Manuelle', trunk:'Compact', price:400,
+    desc:'La Peugeot 208 est la touche de style de notre flotte. Design soigné, conduite agréable, cockpit moderne — la plus premium de nos citadines.'
+  },
+  {
+    id:6, brand:'Dacia', name:'Dokker', tag:'Monospace Familial', emoji:'🚐', badge:'Familiale',
+    fuel:'Diesel', seats:7, trans:'Manuelle', trunk:'Très grand', price:420,
+    desc:'Le Dacia Dokker est notre véhicule familial par excellence. 7 places, espace généreux pour les bagages, parfait pour les groupes ou les familles nombreuses visitant Fès et la région.'
+  },
+];
+
+// ══════════════════════════════════════════════
+// RENDER CAR CARD
+// ══════════════════════════════════════════════
+function carCardHTML(c) {
+  return `<div class="car-card" data-brand="${c.brand}" data-trans="${c.trans}" data-price="${c.price}" onclick="showDetail(${c.id})">
+    <div class="car-card-img">${c.emoji}<div class="badge">${c.badge}</div></div>
+    <div class="car-body">
+      <div class="car-brand">${c.brand}</div>
+      <div class="car-name">${c.name}</div>
+      <div class="car-specs">
+        <span>${c.fuel}</span><span>·</span><span>${c.seats} places</span><span>·</span><span>${c.trans}</span>
+      </div>
+      <div class="car-foot">
+        <div class="car-price">${c.price} <span>MAD/jour</span></div>
+        <button class="btn-sm" onclick="event.stopPropagation();showDetail(${c.id})">Détails</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCars() {
+  const hc = document.getElementById('home-cars');
+  const fc = document.getElementById('fleet-cars');
+  if(hc) hc.innerHTML = cars.slice(0,3).map(c=>carCardHTML(c)).join('');
+  if(fc) fc.innerHTML = cars.map(c=>carCardHTML(c)).join('');
+}
+
+// ══════════════════════════════════════════════
+// FILTERS — WORKING
+// ══════════════════════════════════════════════
+function onBrandAll(cb) {
+  document.querySelectorAll('.brand-cb').forEach(b=>b.checked=false);
+  applyFilters();
+}
+function onBrandCb() {
+  const any = [...document.querySelectorAll('.brand-cb')].some(b=>b.checked);
+  document.getElementById('brand-all').checked = !any;
+  applyFilters();
+}
+function onPriceFilter(el) {
+  const v = parseInt(el.value);
+  document.getElementById('price-display').textContent = v>=600 ? 'Tous les prix' : '≤ '+v+' MAD';
+  applyFilters();
+}
+
+function applyFilters() {
+  const allBrands = document.getElementById('brand-all').checked;
+  const checkedBrands = [...document.querySelectorAll('.brand-cb:checked')].map(b=>b.value);
+  const trans = document.querySelector('input[name="trans"]:checked').value;
+  const maxPrice = parseInt(document.getElementById('price-filter').value);
+  const sort = document.getElementById('sort-select').value;
+
+  let filtered = cars.filter(c => {
+    const brandOk = allBrands || checkedBrands.includes(c.brand);
+    const transOk = trans === 'all' || c.trans === trans;
+    const priceOk = maxPrice >= 600 || c.price <= maxPrice;
+    return brandOk && transOk && priceOk;
+  });
+
+  // Sort
+  if(sort === 'price-asc') filtered.sort((a,b)=>a.price-b.price);
+  else if(sort === 'price-desc') filtered.sort((a,b)=>b.price-a.price);
+  else if(sort === 'name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+
+  const fc = document.getElementById('fleet-cars');
+  const cnt = document.getElementById('results-count');
+  const lbl = document.getElementById('results-label');
+  if(!fc) return;
+
+  if(filtered.length===0) {
+    fc.innerHTML = '<div class="no-results">Aucun véhicule ne correspond à vos critères.<br><span style="color:var(--gold);cursor:pointer" onclick="resetFilters()">Réinitialiser les filtres</span></div>';
+    cnt.textContent = '0';
+    lbl.textContent = 'véhicule trouvé';
+  } else {
+    fc.innerHTML = filtered.map(c=>carCardHTML(c)).join('');
+    cnt.textContent = filtered.length;
+    lbl.textContent = filtered.length > 1 ? 'véhicules disponibles' : 'véhicule disponible';
+  }
+}
+
+function resetFilters() {
+  document.getElementById('brand-all').checked = true;
+  document.querySelectorAll('.brand-cb').forEach(b=>b.checked=false);
+  document.querySelector('input[name="trans"][value="all"]').checked = true;
+  document.getElementById('price-filter').value = 600;
+  document.getElementById('price-display').textContent = 'Tous les prix';
+  document.getElementById('sort-select').value = 'price-asc';
+  renderCars();
+  document.getElementById('results-count').textContent = '7';
+  document.getElementById('results-label').textContent = 'véhicules disponibles';
+}
+
+// ══════════════════════════════════════════════
+// DÉTAIL VOITURE
+// ══════════════════════════════════════════════
+let currentDetailCar = null;
+function showDetail(id) {
+  const c = cars[id];
+  currentDetailCar = c;
+  document.getElementById('detail-breadcrumb').textContent = c.brand+' '+c.name;
+  document.getElementById('detail-img').textContent = c.emoji;
+  document.getElementById('detail-brand').textContent = c.brand+' · '+c.tag;
+  document.getElementById('detail-name').textContent = c.name;
+  document.getElementById('detail-sub').textContent = c.tag+' · '+c.fuel+' · '+c.trans;
+  document.getElementById('detail-desc').textContent = c.desc;
+  document.getElementById('detail-price').textContent = c.price+' MAD';
+  document.getElementById('price-per-day').textContent = c.price;
+  const t = c.price*3;
+  document.getElementById('total-calc').textContent = t.toLocaleString('fr-FR')+' MAD';
+  document.getElementById('grand-total').textContent = t.toLocaleString('fr-FR')+' MAD';
+  document.getElementById('detail-specs').innerHTML = `
+    <div class="spec-item"><div class="spec-val">${c.fuel}</div><div class="spec-key">Carburant</div></div>
+    <div class="spec-item"><div class="spec-val">${c.seats} pers.</div><div class="spec-key">Places</div></div>
+    <div class="spec-item"><div class="spec-val">${c.trans}</div><div class="spec-key">Transmission</div></div>
+    <div class="spec-item"><div class="spec-val">${c.trunk}</div><div class="spec-key">Coffre</div></div>`;
+  // pre-fill booking
+  document.getElementById('book-car').value = '';
+  for(let opt of document.getElementById('book-car').options) {
+    if(opt.text.includes(c.name.replace(' #2','').replace(' #','').split(' ')[0]+' '+c.name.replace(' #2','').replace(' #','').split(' ').slice(1).join(' '))) {
+      opt.selected=true; break;
+    }
+  }
+  showPage('detail');
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='fleet') {
+    setTimeout(()=>{ renderCars(); applyFilters(); }, 50);
+  }
+  updateBookingSummary();
+}
+
+// ══════════════════════════════════════════════
+// BOOKING SUMMARY (live update)
+// ══════════════════════════════════════════════
+function updateBookingSummary() {
+  const carVal = document.getElementById('book-car')?.value || '—';
+  const start = document.getElementById('book-start')?.value;
+  const end = document.getElementById('book-end')?.value;
+  const lieu = document.getElementById('book-lieu')?.value || 'Aéroport Fès-Saïss';
+
+  document.getElementById('sum-car').textContent = carVal || '—';
+  document.getElementById('sum-start').textContent = start ? formatDate(start) : '—';
+  document.getElementById('sum-end').textContent = end ? formatDate(end) : '—';
+  document.getElementById('sum-lieu').textContent = lieu;
+
+  if(start && end && carVal) {
+    const days = Math.max(1, Math.round((new Date(end)-new Date(start))/(1000*60*60*24)));
+    const match = carVal.match(/(\d+)\s*MAD/);
+    const price = match ? parseInt(match[1]) : 350;
+    const total = days * price;
+    document.getElementById('sum-total').textContent = total.toLocaleString('fr-FR')+' MAD ('+days+' j × '+price+' MAD)';
+  } else {
+    document.getElementById('sum-total').textContent = '—';
+  }
+}
+
+function formatDate(d) {
+  if(!d) return '—';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+}
+
+document.addEventListener('change', function(e){
+  if(['book-start','book-end','book-car','book-lieu'].includes(e.target.id)) updateBookingSummary();
+});
+
+// ══════════════════════════════════════════════
+// CONFIRMATION + WHATSAPP + EMAIL
+// ══════════════════════════════════════════════
+function confirmBooking() {
+  // Collect form data
+  const prenom = document.getElementById('book-prenom').value.trim() || 'Client';
+  const nom = document.getElementById('book-nom').value.trim() || '';
+  const tel = document.getElementById('book-tel').value.trim() || 'Non renseigné';
+  const email = document.getElementById('book-email').value.trim() || 'Non renseigné';
+  const cin = document.getElementById('book-cin').value.trim() || 'Non renseigné';
+  const carVal = document.getElementById('book-car').value || 'Non sélectionné';
+  const start = document.getElementById('book-start').value;
+  const end = document.getElementById('book-end').value;
+  const lieu = document.getElementById('book-lieu').value;
+  const notes = document.getElementById('book-notes').value.trim() || 'Aucune';
+  const selectedSlot = document.querySelector('.slot.selected')?.textContent || '10:00';
+
+  const days = (start && end) ? Math.max(1, Math.round((new Date(end)-new Date(start))/(1000*60*60*24))) : 1;
+  const match = carVal.match(/(\d+)\s*MAD/);
+  const pricePerDay = match ? parseInt(match[1]) : 350;
+  const total = days * pricePerDay;
+
+  // Generate reference
+  const ref = 'AMS-' + new Date().getFullYear() + '-' + String(Math.floor(1000+Math.random()*8999));
+
+  // Build brief message
+  const brief = `🚗 *NOUVELLE RÉSERVATION — ${CONFIG.agencyName}*
+
+📋 *Référence :* ${ref}
+━━━━━━━━━━━━━━━━━━
+👤 *Client :* ${prenom} ${nom}
+📞 *Téléphone :* ${tel}
+📧 *Email :* ${email}
+🪪 *CIN/Passeport :* ${cin}
+━━━━━━━━━━━━━━━━━━
+🚙 *Véhicule :* ${carVal}
+📅 *Prise en charge :* ${start ? formatDate(start) : 'Non précisée'} à ${selectedSlot}
+🏁 *Retour :* ${end ? formatDate(end) : 'Non précisé'}
+📍 *Lieu :* ${lieu}
+⏱ *Durée :* ${days} jour(s)
+━━━━━━━━━━━━━━━━━━
+💰 *Total estimé :* ${total.toLocaleString('fr-FR')} MAD
+━━━━━━━━━━━━━━━━━━
+📝 *Notes :* ${notes}
+
+_Réservation soumise le ${new Date().toLocaleString('fr-FR')}_`;
+
+  // WhatsApp URL
+  const waURL = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(brief)}`;
+
+  // Email subject + body
+  const emailSubject = `[${ref}] Réservation — ${prenom} ${nom} — ${carVal}`;
+  const emailBody = brief.replace(/\*/g,'').replace(/━/g,'-').replace(/🚗|📋|👤|📞|📧|🪪|🚙|📅|🏁|📍|⏱|💰|📝|_/g,'');
+  const emailURL = `mailto:${CONFIG.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+  // Update modal
+  document.getElementById('modal-ref').textContent = 'RÉF : '+ref;
+  document.getElementById('modal-body').textContent =
+    `Merci ${prenom} ! Votre demande pour le ${carVal} a bien été enregistrée. Notre équipe vous contacte sous 2h pour confirmer.`;
+  document.getElementById('modal-wa-btn').onclick = () => window.open(waURL,'_blank');
+  document.getElementById('modal-email-btn').onclick = () => window.open(emailURL,'_blank');
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  showPage('home');
+}
+
+// ══════════════════════════════════════════════
+// HERO SLIDER
+// ══════════════════════════════════════════════
+const slideCount = 7;
+let currentSlide = 0;
+let sliderTimer;
+
+function buildDots() {
+  const d = document.getElementById('dots');
+  if(!d) return;
+  d.innerHTML = '';
+  for(let i=0;i<slideCount;i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot'+(i===0?' active':'');
+    dot.onclick = ()=>goSlide(i);
+    d.appendChild(dot);
+  }
+}
+
+function goSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide]?.classList.remove('active');
+  currentSlide = (n+slideCount)%slideCount;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide]?.classList.add('active');
+}
+function nextSlide(){clearInterval(sliderTimer);goSlide(currentSlide+1);startTimer()}
+function prevSlide(){clearInterval(sliderTimer);goSlide(currentSlide-1);startTimer()}
+function startTimer(){sliderTimer=setInterval(()=>goSlide(currentSlide+1),4500)}
+
+// ══════════════════════════════════════════════
+// TIME SLOTS
+// ══════════════════════════════════════════════
+document.addEventListener('click', function(e){
+  if(e.target.classList.contains('slot') && !e.target.classList.contains('unavailable')){
+    document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));
+    e.target.classList.add('selected');
+  }
+  if(e.target.classList.contains('detail-thumb')){
+    document.querySelectorAll('.detail-thumb').forEach(t=>t.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+renderCars();
+buildDots();
+startTimer();
+
+// Set today as min date
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type="date"]').forEach(i=>i.min=today);
+</script>
 </body>
 </html>
